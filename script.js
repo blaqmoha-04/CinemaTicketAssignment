@@ -11,21 +11,24 @@ calculateBtn.addEventListener("click", function () {
     const age = Number(ageInput.value);
     const hasStudentCard = studentCard.checked;
 
-    if (name === "" || ageInput.value === "") {
-        alert("Please enter your name and age!");
+    if (name === "" || age <= 0) {
+        result.innerText = "Please enter your name and age.";
         return;
     }
 
-    let ticketPrice = 30;
+    const normalPrice = 30;
+    let discountPercent = 0;
 
-    if (age < 12 || age >= 60) {
-        ticketPrice = ticketPrice / 2;
+    if (age < 12) {
+        discountPercent = 50;
+    } else if (age >= 60) {
+        discountPercent = 40;
+    } else if (hasStudentCard) {
+        discountPercent = 20;
     }
 
-    else if (hasStudentCard) {
-        ticketPrice = ticketPrice - 5;
-    }
+    const ticketPrice = normalPrice - normalPrice * (discountPercent / 100);
 
-    result.innerText = `Hello ${name}, your ticket price is GHS ${ticketPrice}.`;
+    result.innerText = `${name}, your ticket is GHS ${ticketPrice.toFixed(2)} after ${discountPercent}% off.`;
 
 });
